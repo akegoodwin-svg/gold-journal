@@ -46,6 +46,9 @@ input{min-width:0}input[type=datetime-local]{display:block;max-width:100%;-webki
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px 8px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--bd)}th:first-child,td:first-child{text-align:left}th{color:var(--mu);font-weight:600;font-size:12px}tfoot td{font-weight:700;border-top:2px solid var(--bd);border-bottom:0}.sc{overflow-x:auto;margin:0 -6px}
 .foot{text-align:center;font-size:12px;color:var(--mu);margin:8px 0}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.chip{padding:9px 13px;border-radius:99px;border:1px solid var(--bd);background:var(--in);color:var(--tx);font:inherit;font-size:13px}.chip.on{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:600}.btn.w{width:100%;margin-top:10px}
+.lcs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}.lcs .chip{padding:10px 0;border-radius:12px;font-size:13px;text-align:center}
+.gh{font-size:12px;color:var(--mu);font-weight:600;margin:14px 0 6px}
+.acc{border:1px solid var(--bd);border-radius:14px;margin-top:10px;overflow:hidden;background:var(--in)}.ah{width:100%;display:flex;align-items:center;gap:8px;padding:13px 14px;background:none;border:0;color:var(--tx);font:inherit;font-weight:600;font-size:14px;text-align:left}.ah .as{flex:1;text-align:right;font-weight:400;font-size:13px;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ah .as.has{color:var(--ac);font-weight:600}.ah svg{width:18px;height:18px;flex:none;stroke:var(--mu);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}.ah.open svg{transform:rotate(180deg)}.acc .cg{padding:0 12px 12px}.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cg .chip{padding:8px 4px;border-radius:12px;font-size:13px;line-height:1.25;min-height:44px;text-align:center;display:flex;align-items:center;justify-content:center}
 </style></head><body><main>
 <div class="top"><div><div class="eye">TRADE WITH DISCIPLINE</div><h1>🥇 GOLD JOURNAL</h1><div class="sub">XAUUSD · V1.1 CHART JOURNAL</div></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px"><button class="thm" id="th" onclick="tg()" aria-label="สลับโหมดสว่าง/กลางคืน"></button><div class="ba">BEFORE / AFTER</div></div></div>
 <div class="tabs"><button data-v="dash"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>ภาพรวม</button><button data-v="add"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>บันทึก</button><button data-v="hist"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>ประวัติ</button><button data-v="day"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>รายวัน</button><button data-v="stat"><svg viewBox="0 0 24 24"><path d="M5 20v-9M12 20V4M19 20v-6"/></svg>สถิติ</button></div>
@@ -55,7 +58,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px 8px;
 
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const CL=[['วิเคราะห์ Trend แล้ว','ตรวจสอบทิศทาง H1 / M15 และ Market Structure'],['พบ Liquidity Sweep','มีการกวาด High / Low หรือ Liquidity ที่ชัดเจน'],['มี MSS / CHoCH ยืนยัน','มีการเปลี่ยนโครงสร้างราคาในทิศทางที่ต้องการ'],['ราคาอยู่ใน POI / QML','ตำแหน่งเข้าเหมาะสม ไม่ไล่ราคากลางทาง'],['มี OB / FVG สนับสนุน','มีโซนรองรับการเข้าออเดอร์'],['Risk : Reward อย่างน้อย 1:2','ตรวจสอบจุด Entry, SL และ TP'],['ควบคุมความเสี่ยงแล้ว','Lot เหมาะสม ไม่เสี่ยงเกินแผน'],['สภาพจิตใจพร้อม','ไม่ FOMO ไม่แก้มือ ไม่เทรดตามอารมณ์']];
-const RS=['ยกโลว H1','ยกไฮ H1','PA H1','ทำฐาน','ไม่เคลียร์ไส้','Liquidity Sweep','MSS / CHoCH','Order Block','FVG','QML','Retest โซน','ตามเทรนด์','เก็บสั้น'];
+const RS=['ตามเทรนด์','ยกโลว H1','ยกไฮ H1','PA H1','MSS / CHoCH','Order Block','FVG','QML','Retest โซน','ทำฐาน','Liquidity Sweep','ไม่เคลียร์ไส้','เก็บสั้น'],RG=[['เทรนด์ / โครงสร้าง',0,5],['โซนเข้า',5,10],['สภาพคล่อง / อื่น ๆ',10,13]];
 const SETUPS=['Order Block','FVG','QML','Liquidity Sweep','อื่น ๆ'],TFS=['M1','M5','M15','M30','H1','H4'],MINDS=['มั่นใจ','มีวินัย','ลังเล','FOMO','แก้มือ'];
 let db=null,mem=[],S={v:'dash',id:null,dir:'buy',imgs:{b:'',a:''},rate:34.04,cap:0,T:[],arm:null,rs:[]};
 try{S.rate=+localStorage.getItem('rate')||34.04;S.cap=+localStorage.getItem('cap')||0}catch(e){}
@@ -99,20 +102,30 @@ function form(t){t=t||{};const c=t.ck||{},v=k=>t[k]==null?'':t[k],o=(a,x)=>a.map
 return`<div class=card oninput="pv()"><h2>${t.id?'แก้ไขออเดอร์':'1. PRE-TRADE CHECKLIST'}</h2><div class=s>ติ๊กทุกข้อที่ตรวจสอบแล้วก่อนเปิดออเดอร์</div>
 <div class=row style="margin-top:18px"><b style="font-size:15px">คะแนนความพร้อม</b><b style="font-size:20px" id=sc></b></div><div class=bar><i id=bf></i></div><div class=mu id=sm></div>
 <div style="margin-top:10px">${CL.map((x,i)=>`<label class=ck><input type=checkbox data-k="${i}" ${c[i]?'checked':''}><div><b>${i+1}. ${x[0]}</b><span>${x[1]}</span></div></label>`).join('')}</div></div>
-<div class=card oninput="pv()"><h2>2. ข้อมูลออเดอร์</h2><label>วันเวลา<input id=dt type=datetime-local value="${t.dt||nowL()}"></label>
+<div class=card oninput="pv();lc()"><h2>2. ข้อมูลออเดอร์</h2><label>วันเวลา<input id=dt type=datetime-local value="${t.dt||nowL()}"></label>
 <div class=seg><button id=bb class="b ${S.dir==='buy'?'on':''}" onclick="sd('buy')">BUY</button><button id=bs class="s ${S.dir==='sell'?'on':''}" onclick="sd('sell')">SELL</button></div>
 <label>Setup<select id=su>${o(SETUPS,t.setup)}</select></label><div class=g style="margin-top:0"><label>Timeframe<select id=tf>${o(TFS,t.tf||'M15')}</select></label><label>สภาพจิตใจ<select id=md>${o(MINDS,t.mind)}</select></label>
-<label>Lot<input id=lt inputmode=decimal value="${v('lots')}"></label><label>Entry<input id=en inputmode=decimal value="${v('entry')}"><button type=button class=chip style="margin-top:6px;padding:6px 10px;font-size:12px" onclick="goldNow('en')">ราคาตอนนี้</button></label>
-<label>SL<input id=sl inputmode=decimal value="${v('sl')}"></label><label>TP<input id=tp inputmode=decimal value="${v('tp')}"></label></div>
-<label>Exit (เว้นว่างถ้ายังไม่ปิด)<input id=ex inputmode=decimal value="${v('exit')}"><button type=button class=chip style="margin-top:6px;padding:6px 10px;font-size:12px" onclick="goldNow('ex')">ราคาตอนนี้</button></label><div class=pv id=pv></div></div>
-<div class=card><h2>3. เหตุผลในการเข้า</h2><div class=s>แตะเลือกได้หลายข้อ ไม่ต้องพิมพ์</div><div class=chips>${RS.map((x,i)=>`<button class="chip ${S.rs.includes(x)?'on':''}" onclick="tr(${i},this)">${x}</button>`).join('')}</div></div>
+</div><label>Lot<select id=lt onchange="lsel(this)">${lotOpts(v('lots'))}</select></label><input id=lx inputmode=decimal placeholder="พิมพ์ Lot เอง เช่น 0.07" value="${v('lots')!==''&&!LOTS.includes(+v('lots'))?v('lots'):''}" style="display:${v('lots')!==''&&!LOTS.includes(+v('lots'))?'block':'none'}"><div class=g style="margin-top:0"><label>Entry<input id=en inputmode=decimal value="${v('entry')}"><button type=button class=chip style="margin-top:6px;padding:6px 10px;font-size:12px" onclick="goldNow('en')">ราคาตอนนี้</button></label>
+<label>SL<input id=sl inputmode=decimal value="${v('sl')}"></label><label>TP<input id=tp inputmode=decimal value="${v('tp')}"></label><label>Exit (ว่าง = ยังไม่ปิด)<input id=ex inputmode=decimal value="${v('exit')}"><button type=button class=chip style="margin-top:6px;padding:6px 10px;font-size:12px" onclick="goldNow('ex')">ราคาตอนนี้</button></label></div>
+<div class=pv id=pv></div></div>
+<div class=card><h2>3. เหตุผลในการเข้า</h2><div class=s>แตะเลือกได้หลายข้อ ไม่ต้องพิมพ์</div>${RG.map(([t,a,b],gi)=>`<div class=acc><button type=button class=ah onclick="ag(${gi},this)"><span>${t}</span><span class="as ${rsum(gi)==='แตะเลือก'?'':'has'}" id=as${gi}>${rsum(gi)}</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class=cg id=cg${gi} style="display:none">${RS.slice(a,b).map((x,j)=>`<button type=button class="chip ${S.rs.includes(x)?'on':''}" onclick="tr(${a+j},this)">${x}</button>`).join('')}</div></div>`).join('')}</div>
 <div class=card><h2>4. ภาพ BEFORE / AFTER</h2><label>ภาพก่อนเข้า<input type=file accept="image/*" onchange="pick(this,'b')"></label><div class=ph id=pb>${S.imgs.b?`<img src="${S.imgs.b}">`:''}</div>
 <label>ภาพหลังปิด<input type=file accept="image/*" onchange="pick(this,'a')"></label><div class=ph id=pa>${S.imgs.a?`<img src="${S.imgs.a}">`:''}</div>
 <label>โน้ตเพิ่มเติม (ไม่บังคับ)<textarea id=nt>${esc(t.note)}</textarea></label></div>
 <button class=gold onclick="save()">บันทึกออเดอร์</button><button class="btn w" style="margin:0 0 14px" onclick="newT()">รีเซ็ตฟอร์ม</button><div class=foot>คะแนนเป็นเครื่องมือช่วยรักษาวินัย ไม่ใช่การรับประกันว่าราคาจะเป็นไปตามคาด</div>`}
-function tr(i,b){const x=RS[i],k=S.rs.indexOf(x);k<0?S.rs.push(x):S.rs.splice(k,1);b.classList.toggle('on',k<0)}
+function tr(i,b){const x=RS[i],k=S.rs.indexOf(x);k<0?S.rs.push(x):S.rs.splice(k,1);b.classList.toggle('on',k<0);rsu()}
+const LOTS=[0.01,0.02,0.03,0.05,0.1,0.2,0.3,0.5,1];
+function lotOpts(v){const cu=v!==''&&v!=null&&!LOTS.includes(+v);return LOTS.map(x=>`<option value="${x}" ${(!cu&&(+v===x||(v===''&&x===0.01)))?'selected':''}>${x.toFixed(2)}</option>`).join('')+`<option value="x" ${cu?'selected':''}>อื่น ๆ (พิมพ์เอง)</option>`}
+function lsel(e){$('#lx').style.display=e.value==='x'?'block':'none';pv()}
+function getLot(){const s=$('#lt');if(!s)return null;if(s.value==='x'){const x=$('#lx').value;return x===''?null:+x}return +s.value}
+const rsum=gi=>{const g=RG[gi],a=RS.slice(g[1],g[2]).filter(x=>S.rs.includes(x));return a.length?a.join(', '):'แตะเลือก'};
+function rsu(){RG.forEach((g,gi)=>{const e=$('#as'+gi);if(e){const t=rsum(gi);e.textContent=t;e.classList.toggle('has',t!=='แตะเลือก')}})}
+function ag(gi,b){const c=$('#cg'+gi),o=c.style.display==='none';c.style.display=o?'grid':'none';b.classList.toggle('open',o)}
+function lotsHtml(v){return LOTS.map(x=>`<button type=button class="chip lc${+v===x?' on':''}" onclick="lot(${x})">${x.toFixed(2)}</button>`).join('')}
+function lc(){const e=$('#lt');if(!e)return;const v=+e.value;document.querySelectorAll('.lc').forEach(b=>b.classList.toggle('on',+b.textContent===v))}
+function lot(x){$('#lt').value=x.toFixed(2);lc();pv()}
 function sd(d){S.dir=d;$('#bb').classList.toggle('on',d==='buy');$('#bs').classList.toggle('on',d==='sell');pv()}
-function pv(){const n=i=>{const e=$('#'+i);return e&&e.value!==''?+e.value:null},lt=n('lt'),en=n('en'),sl=n('sl'),tp=n('tp'),ex=n('ex'),h=[];
+function pv(){const n=i=>{const e=$('#'+i);return e&&e.value!==''?+e.value:null},lt=getLot(),en=n('en'),sl=n('sl'),tp=n('tp'),ex=n('ex'),h=[];
 if(lt&&en!=null&&ex!=null){const p=pl({dir:S.dir,lots:lt,entry:en,exit:ex});h.push(`P/L <b class=${cls(p)}>${D(p)} · ฿${(p*S.rate).toFixed(2)}</b>`)}
 if(en!=null&&sl!=null&&tp!=null&&en!==sl)h.push('RR 1:'+(Math.abs(tp-en)/Math.abs(en-sl)).toFixed(2));
 if(lt&&en!=null&&sl!=null)h.push('เสี่ยง ≈ '+D(Math.abs(en-sl)*lt*100));
@@ -120,9 +133,9 @@ const e=$('#pv');if(e)e.innerHTML=h.join(' · ')||'<span class=mu>กรอก L
 const k=document.querySelectorAll('[data-k]:checked').length;if($('#sc')){$('#sc').textContent=k+' / 8';$('#bf').style.width=k/8*100+'%';$('#sm').textContent=k===8?'พร้อมเข้าเทรด':k>=6?'เกือบครบ ตรวจอีกนิด':'ตรวจสอบให้ครบก่อนเข้าเทรด'}}
 function pick(inp,k){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const s=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);S.imgs[k]=c.toDataURL('image/jpeg',.65);$('#p'+k).innerHTML='<img src="'+S.imgs[k]+'">'};i.src=r.result};r.readAsDataURL(f)}
 async function save(){const g=i=>$('#'+i).value,n=i=>g(i)===''?null:+g(i);
-if(n('en')==null||!n('lt')){toast('กรอก Lot และราคา Entry');return}
+if(n('en')==null||!getLot()){toast('กรอก Lot และราคา Entry');return}
 const ck={};document.querySelectorAll('[data-k]:checked').forEach(x=>ck[x.dataset.k]=1);
-await put({id:S.id||Date.now().toString(36),dt:g('dt'),dir:S.dir,setup:g('su'),tf:g('tf'),mind:g('md'),lots:n('lt'),entry:n('en'),sl:n('sl'),tp:n('tp'),exit:n('ex'),note:g('nt'),rs:[...S.rs],ck,img:S.imgs});
+await put({id:S.id||Date.now().toString(36),dt:g('dt'),dir:S.dir,setup:g('su'),tf:g('tf'),mind:g('md'),lots:getLot(),entry:n('en'),sl:n('sl'),tp:n('tp'),exit:n('ex'),note:g('nt'),rs:[...S.rs],ck,img:S.imgs});
 S.T=await all();S.id=null;toast('บันทึกแล้ว');go('hist')}
 
 function hist(){const im=(s,l)=>s?`<img src="${s}">`:`<span class=mu>ไม่มี${l}</span>`;
